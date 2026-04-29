@@ -1,6 +1,10 @@
 import { Application, ResumeVersion } from '@/types';
 
-export const sampleApplications: Application[] = [
+type SampleApplication = Omit<Application, 'resumeVersion'> & {
+  resumeVersion: string | null;
+};
+
+export const sampleApplications: SampleApplication[] = [
   {
     id: '1',
     company: 'Google',

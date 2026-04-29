@@ -50,7 +50,7 @@ export default function ApplicationsView() {
         appliedDate:
           data.status !== "saved" ? new Date().toISOString().split("T")[0] : null,
         deadline: data.deadline || null,
-        resumeVersion: data.resumeVersion || null,
+        resumeVersion: data.resumeVersion as any,
       });
     } catch (error) {
       console.error('Failed to add application:', error);
@@ -63,7 +63,7 @@ export default function ApplicationsView() {
         await updateApplication(editingApplicationId, {
           ...data,
           deadline: data.deadline || null,
-          resumeVersion: data.resumeVersion || null,
+          resumeVersion: data.resumeVersion as any,
         });
       } catch (error) {
         console.error('Failed to update application:', error);

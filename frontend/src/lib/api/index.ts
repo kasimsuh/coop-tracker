@@ -1,6 +1,9 @@
 // API Client for CoopTrack Backend
 
-const API_BASE_URL = "http://localhost:8000/api";
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(
+  /\/$/,
+  ""
+);
 
 // Helper to get auth token
 const getToken = (): string | null => {
